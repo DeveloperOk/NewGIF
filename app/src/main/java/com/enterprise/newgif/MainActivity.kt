@@ -4,13 +4,22 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import coil3.request.ImageRequest
 import com.enterprise.newgif.ui.theme.NewGIFTheme
 
 class MainActivity : ComponentActivity() {
@@ -19,29 +28,35 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NewGIFTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                NewGIFApp()
             }
         }
     }
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
+fun NewGIFApp() {
+
+    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+
+        val context = LocalContext.current
+
+        Column(modifier = Modifier.padding(innerPadding).fillMaxSize(),
+           horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+            ){
+
+            AsyncImage(
+                model = ImageRequest.Builder(context)
+                    .data(R.drawable.cat)
+                    .build(),
+                contentDescription = "Cat Local GIF",
+                modifier = Modifier.width(150.dp).height(112.dp)
+            )
+
+        }
+
+    }
+
 }
 
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    NewGIFTheme {
-        Greeting("Android")
-    }
-}
